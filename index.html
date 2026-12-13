@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>hairphilosophy Management</title>
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f7efe7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1b1512" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -30,9 +31,10 @@
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { height: 100%; }
+  html { background: var(--bg); color-scheme: light dark; }
   body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
          color: var(--text); font-size: 16px; overscroll-behavior: none;
-         background: radial-gradient(120% 60% at 0% 0%, var(--accent-soft) 0%, transparent 60%), var(--bg); background-attachment: fixed;
+         background: radial-gradient(120% 60% at 0% 0%, var(--accent-soft) 0%, transparent 60%), var(--bg);
          -webkit-font-smoothing: antialiased; }
   svg.i { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 

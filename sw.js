@@ -1,5 +1,5 @@
-// Offline-Cache: Bei neuer Version VERSION hochzählen
-const VERSION = 'salon-v6';
+// Offline-Cache: Seite zuerst aus dem Netz laden (immer aktuell), ohne Internet aus dem Cache
+const VERSION = 'salon-v7';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'logo.png'];
 
 self.addEventListener('install', e => {
@@ -12,5 +12,12 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request)));
+  e.respondWith(
+    fetch(e.request)
+      .then(r => {
+        if (r.ok && !r.redirected) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); }
+        return r;
+      })
+      .catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match('./')))
+  );
 });
