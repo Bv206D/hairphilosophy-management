@@ -208,10 +208,10 @@
   .monthnav .label { font-family: var(--serif); font-size: 19px; font-weight: 600; margin-right: auto; }
   .pill { padding: 8px 14px; border-radius: 99px; background: var(--surface); box-shadow: var(--shadow); color: var(--accent); font-weight: 600; font-size: 14px; }
   .cal-wrap { display: grid; gap: 0 18px; }
-  .month { margin: 8px 14px 0; padding: 12px 10px; }
-  .wd, .days { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
+  .month { margin: 8px 14px 0; padding: 12px 8px; overflow: hidden; }
+  .wd, .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; }
   .wd div { font-size: 12px; font-weight: 700; color: var(--muted); padding: 4px 0 8px; text-transform: uppercase; letter-spacing: .04em; }
-  .day { position: relative; aspect-ratio: 1; max-height: 52px; margin: 2px; border-radius: 50%; display: grid; place-items: center;
+  .day { position: relative; width: 100%; max-width: 46px; aspect-ratio: 1; margin: 2px auto; padding: 0; min-width: 0; border-radius: 50%; display: grid; place-items: center;
          font-size: 16px; font-weight: 500; transition: background .15s; }
   .day.other { opacity: .3; }
   .day.today { color: var(--accent); font-weight: 800; box-shadow: inset 0 0 0 1.5px var(--accent-2); }
