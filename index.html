@@ -381,6 +381,10 @@
         <button onclick="exportCSV()"><span class="mi" style="background:#b08a63"><svg class="i"><use href="#i-table"/></svg></span>
           <span><div class="mt">Als Excel-Tabelle exportieren</div><div class="ms">CSV-Datei mit allen Kunden und Besuchen</div></span></button>
       </div>
+      <div class="menu-list">
+        <button onclick="restoreAuto()"><span class="mi" style="background:#9a7b8f"><svg class="i"><use href="#i-back"/></svg></span>
+          <span><div class="mt">Automatische Sicherung zurückholen</div><div class="ms" id="autoInfo"></div></span></button>
+      </div>
       <div class="sub" style="text-align:center;margin-bottom:8px" id="backupInfo"></div>
       <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importBackup(event)">
     </div>
@@ -714,7 +718,7 @@ async function shareOrDownload(name, text, type) {
   return true;
 }
 async function exportBackup() {
-  if (await shareOrDownload(`salon-backup-${today()}.json`, JSON.stringify(db, null, 2), 'application/json')) {
+  if (await shareOrDownload(`hairphilosophy-backup.json`, JSON.stringify(db, null, 2), 'application/json')) {
     localStorage.setItem(KEY + '-lastbackup', today());
     updateBackupInfo();
     toast('Backup gesichert');
@@ -730,6 +734,7 @@ function importBackup(e) {
       if (!Array.isArray(data.customers)) throw new Error('Ungültige Datei');
       if (!confirm(`Backup mit ${data.customers.length} Kunden laden?\nDie aktuellen Daten auf diesem Gerät werden ersetzt.`)) return;
       data.appointments ||= [];
+      autoSnapshot(true);
       db = data; selectedId = null; save(); goBack(); renderList(); renderDetail(); renderCal();
       $('menuDlg').close();
       toast(`${data.customers.length} Kunden geladen`);
@@ -914,9 +919,35 @@ function deleteAppt() {
   toast('Termin gelöscht');
 }
 
+// Automatische Sicherung im Gerät: einmal pro Tag, die alte wird dabei ersetzt
+function autoSnapshot(force) {
+  try {
+    const old = JSON.parse(localStorage.getItem(KEY + '-auto') || 'null');
+    if (!force && old && old.date === today()) return;
+    if (!db.customers.length && !db.appointments.length) return;
+    localStorage.setItem(KEY + '-auto', JSON.stringify({ date: today(), at: new Date().toISOString(), data: db }));
+  } catch {}
+}
+function restoreAuto() {
+  let snap = null;
+  try { snap = JSON.parse(localStorage.getItem(KEY + '-auto') || 'null'); } catch {}
+  if (!snap) { alert('Es gibt noch keine automatische Sicherung.'); return; }
+  const when = new Date(snap.at).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' });
+  if (!confirm(`Stand vom ${when} zurückholen?\n(${snap.data.customers.length} Kunden)\n\nAlles, was danach eingetragen wurde, geht verloren.`)) return;
+  db = snap.data; db.appointments ||= [];
+  selectedId = null; save(); goBack(); renderList(); renderDetail(); renderCal();
+  $('menuDlg').close();
+  toast('Sicherung zurückgeholt');
+}
+
 function updateBackupInfo() {
   const last = localStorage.getItem(KEY + '-lastbackup');
   $('backupInfo').textContent = last ? `Letztes Backup: ${fmtDate(last)} (${ago(last)})` : 'Noch kein Backup gemacht.';
+  let snap = null;
+  try { snap = JSON.parse(localStorage.getItem(KEY + '-auto') || 'null'); } catch {}
+  $('autoInfo').textContent = snap
+    ? `Stand: ${new Date(snap.at).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' })} – wird täglich automatisch erneuert`
+    : 'Wird täglich automatisch erstellt';
 }
 function openMenu() { updateBackupInfo(); $('menuDlg').showModal(); }
 
@@ -937,6 +968,8 @@ if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
 
 const hr = new Date().getHours();
 $('hello').textContent = hr < 11 ? 'Guten Morgen ☀️' : hr < 17 ? 'Schönen Tag dir 🌿' : 'Guten Abend 🌙';
+autoSnapshot();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) autoSnapshot(); });
 renderList(); renderDetail();
 let startTab = 'kunden';
 try { startTab = localStorage.getItem(KEY + '-tab') || 'kunden'; } catch {}
