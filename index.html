@@ -188,6 +188,77 @@
            transition: all .25s; pointer-events: none; z-index: 100; display: flex; gap: 8px; align-items: center; }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+  /* Tab-Leiste */
+  .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; justify-content: center; gap: 8px;
+            padding: 8px 16px calc(8px + var(--bottom)); background: var(--glass); border-top: 1px solid var(--line);
+            backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
+  .tabbar button { flex: 1; max-width: 200px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+                   padding: 6px 0; border-radius: 14px; color: var(--muted); font-size: 12px; font-weight: 600; }
+  .tabbar button svg.i { width: 24px; height: 24px; }
+  .tabbar button.on { color: var(--accent); }
+  .scroll { padding-bottom: calc(170px + var(--bottom)); }
+  .fab { bottom: calc(88px + var(--bottom)); }
+  body[data-tab=cal] .app { display: none; }
+  body:not([data-tab=cal]) #calView { display: none; }
+  #calView { height: 100%; }
+
+  /* Kalender */
+  .monthnav { display: flex; align-items: center; gap: 6px; margin-top: 12px; }
+  .monthnav .label { font-family: var(--serif); font-size: 19px; font-weight: 600; margin-right: auto; }
+  .pill { padding: 8px 14px; border-radius: 99px; background: var(--surface); box-shadow: var(--shadow); color: var(--accent); font-weight: 600; font-size: 14px; }
+  .cal-wrap { display: grid; gap: 0 18px; }
+  .month { margin: 8px 14px 0; padding: 12px 10px; }
+  .wd, .days { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
+  .wd div { font-size: 12px; font-weight: 700; color: var(--muted); padding: 4px 0 8px; text-transform: uppercase; letter-spacing: .04em; }
+  .day { position: relative; aspect-ratio: 1; max-height: 52px; margin: 2px; border-radius: 50%; display: grid; place-items: center;
+         font-size: 16px; font-weight: 500; transition: background .15s; }
+  .day.other { opacity: .3; }
+  .day.today { color: var(--accent); font-weight: 800; box-shadow: inset 0 0 0 1.5px var(--accent-2); }
+  .day.sel { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 6px 16px -6px var(--accent); }
+  .day .dots { position: absolute; bottom: 12%; left: 0; right: 0; display: flex; justify-content: center; gap: 2px; }
+  .day .dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  .day.sel .dots i { background: #fff; }
+  .dayhead { font-family: var(--serif); font-size: 21px; font-weight: 600; margin: 22px 20px 10px; }
+  .dayhead small { display: block; font-family: -apple-system, sans-serif; font-size: 13.5px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+  .appt { display: flex; gap: 12px; margin: 0 14px 12px; }
+  .appt .time { width: 58px; flex: none; text-align: right; padding-top: 16px; }
+  .appt .time b { display: block; font-family: var(--serif); font-size: 18px; font-weight: 600; }
+  .appt .time span { font-size: 12px; color: var(--muted); }
+  .appt .card { flex: 1; min-width: 0; padding: 14px; border-left: 4px solid var(--accent-2); }
+  .appt.done .card { border-left-color: #8a9a6b; opacity: .72; }
+  .appt .who { display: flex; align-items: center; gap: 10px; }
+  .appt .who .avatar { width: 36px; height: 36px; font-size: 13px; }
+  .appt .who .n { font-weight: 600; }
+  .appt .who .s { font-size: 14px; color: var(--muted); }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+           padding: 3px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); margin-left: 6px; vertical-align: 2px; }
+  .badge.ok { background: rgba(138,154,107,.18); color: #6f8450; }
+  .appt .row-actions { display: flex; align-items: center; gap: 4px; margin-top: 10px; }
+  .appt .arrive { margin-right: auto; padding: 9px 14px; font-size: 14px; }
+  .newpic { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex: none;
+            background: var(--surface-2); color: var(--muted); border: 1.5px dashed var(--muted); }
+  .newpic svg.i { width: 16px; height: 16px; }
+  .nextappt { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 7px 13px; border-radius: 99px;
+              background: var(--accent-soft); color: var(--accent); font-size: 14px; font-weight: 600; }
+  .nextappt svg.i { width: 16px; height: 16px; }
+
+  /* Kundenauswahl im Termin */
+  .picked { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+  .picked .n { flex: 1; font-weight: 600; }
+  .matches { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .matches button { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; background: var(--surface); text-align: left; }
+  .matches .avatar { width: 32px; height: 32px; font-size: 12px; }
+  .hint { font-size: 13.5px; color: var(--accent); margin: 8px 4px 0; line-height: 1.4; }
+  .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+  .seg button { padding: 9px 13px; border-radius: 99px; background: var(--surface-2); font-size: 14px; font-weight: 600; }
+  .seg button.on { background: var(--accent); color: #fff; }
+  .field input[type=time] { min-height: 48px; }
+
+  @media (min-width: 761px) {
+    .cal-wrap { grid-template-columns: minmax(340px, 440px) 1fr; align-items: start; }
+    .cal-wrap .dayhead { margin-top: 8px; }
+  }
+
   /* iPhone */
   @media (max-width: 760px) {
     .app { grid-template-columns: 1fr; }
@@ -263,6 +334,36 @@
   </div>
 </div>
 
+<div class="pane" id="calView">
+  <div class="scroll" id="calScroll">
+    <div class="topbar">
+      <div class="row1">
+        <span class="tag">hairphilosophy</span>
+        <button class="icon-btn" onclick="openMenu()" aria-label="Einstellungen"><svg class="i"><use href="#i-gear"/></svg></button>
+      </div>
+      <h1>Kalender</h1>
+      <div class="sub" id="calSub"></div>
+      <div class="monthnav">
+        <div class="label" id="monthLabel"></div>
+        <button class="icon-btn" onclick="moveMonth(-1)" aria-label="Voriger Monat"><svg class="i"><use href="#i-back"/></svg></button>
+        <button class="icon-btn" onclick="moveMonth(1)" aria-label="Nächster Monat"><svg class="i"><use href="#i-chev"/></svg></button>
+        <button class="pill" onclick="goToday()">Heute</button>
+      </div>
+    </div>
+    <div class="cal-wrap">
+      <div class="card month"><div class="wd"><div>Mo</div><div>Di</div><div>Mi</div><div>Do</div><div>Fr</div><div>Sa</div><div>So</div></div>
+        <div class="days" id="days"></div></div>
+      <div id="dayList"></div>
+    </div>
+  </div>
+  <button class="fab" onclick="openAppt()" aria-label="Neuer Termin"><svg class="i"><use href="#i-plus"/></svg></button>
+</div>
+
+<nav class="tabbar">
+  <button id="tab-kunden" onclick="showTab('kunden')"><svg class="i"><use href="#i-user"/></svg>Kunden</button>
+  <button id="tab-cal" onclick="showTab('cal')"><svg class="i"><use href="#i-cal"/></svg>Kalender</button>
+</nav>
+
 <!-- Menü -->
 <dialog id="menuDlg">
   <div class="sheet">
@@ -329,11 +430,43 @@
   </form>
 </dialog>
 
+<!-- Termin -->
+<dialog id="apptDlg">
+  <form method="dialog" class="sheet" onsubmit="saveAppt()">
+    <div class="grabber"></div>
+    <div class="sheet-head"><h3 id="apptTitle">Neuer Termin</h3><button type="button" class="cancel" onclick="apptDlg.close()">Abbrechen</button></div>
+    <div class="sheet-body">
+      <div class="field"><label>Kunde *</label>
+        <div id="apptPicked"></div>
+        <div id="apptSearch">
+          <input id="a_name" placeholder="Name eingeben …" autocomplete="off" autocapitalize="words" oninput="renderMatches()">
+          <div class="matches" id="apptMatches"></div>
+          <div class="hint" id="apptNewHint" style="display:none">✨ Neue Kundin – sie wird erst in deine Kundenliste aufgenommen, wenn sie zum Termin da ist.</div>
+        </div>
+      </div>
+      <div class="field" id="a_phoneField" style="display:none"><label>Telefon</label><input id="a_phone" type="tel" autocomplete="off"></div>
+      <div class="two">
+        <div class="field"><label>Datum *</label><input id="a_date" type="date" required></div>
+        <div class="field"><label>Uhrzeit *</label><input id="a_time" type="time" required step="300"></div>
+      </div>
+      <div class="field"><label>Dauer</label><div class="seg" id="a_dur"></div></div>
+      <div class="field"><label>Behandlung</label>
+        <input id="a_service" placeholder="z. B. Schnitt, Färben" autocomplete="off">
+        <div class="suggest" id="serviceSuggest"></div></div>
+      <div class="field"><label>Notiz</label><textarea id="a_note" style="min-height:70px"></textarea></div>
+      <button type="button" class="btn block" id="deleteApptBtn" style="color:var(--danger);display:none" onclick="deleteAppt()">
+        <svg class="i"><use href="#i-trash"/></svg>Termin löschen</button>
+    </div>
+    <div class="sheet-foot"><button type="submit" class="btn primary block">Speichern</button></div>
+  </form>
+</dialog>
+
 <div class="toast" id="toast"></div>
 
 <script>
 const KEY = 'salon-kunden-v1';
 let db = load();
+db.appointments ||= [];
 let selectedId = null;
 let editingCustomerId = null;
 let editingVisitId = null;
@@ -355,7 +488,8 @@ const fullName = c => `${c.first} ${c.last || ''}`.trim();
 const initials = c => ((c.first || '')[0] || '') + ((c.last || '')[0] || '');
 const hue = s => [10, 22, 32, 42, 85, 140, 345][[...s].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 997, 7) % 7];
 const lastVisit = c => c.visits.reduce((m, v) => v.date > m ? v.date : m, '');
-const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+const iso = d => { const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 10); };
+const today = () => iso(new Date());
 const $ = id => document.getElementById(id);
 const icon = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
 const avatar = (c, cls = '') => `<div class="avatar ${cls}" style="--h:${hue(fullName(c))}">${esc(initials(c).toUpperCase())}</div>`;
@@ -431,6 +565,8 @@ function renderDetail() {
   const total = visits.reduce((s, v) => s + (parseFloat(v.price) || 0), 0);
   const tel = (c.phone || '').replace(/[^\d+]/g, '');
   const lv = visits[0]?.date;
+  const next = db.appointments.filter(a => a.customerId === c.id && a.status !== 'done' && a.date >= today())
+    .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))[0];
   const months = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
 
   $('detail').innerHTML = `<div class="inner">
@@ -438,11 +574,13 @@ function renderDetail() {
       ${avatar(c, 'xl')}
       <h2>${esc(fullName(c))}</h2>
       ${c.created ? `<div class="since">Dabei seit ${fmtDate(c.created)}</div>` : ''}
+      ${next ? `<button class="nextappt" onclick="jumpTo('${next.date}')">${icon('cal')}Nächster Termin: ${apptWhen(next)}</button>` : ''}
     </div>
     <div class="quick">
       <a href="tel:${esc(tel)}" class="${tel ? '' : 'off'}">${icon('phone')}Anrufen</a>
       <a href="sms:${esc(tel)}" class="${tel ? '' : 'off'}">${icon('msg')}Nachricht</a>
       <a href="mailto:${esc(c.email || '')}" class="${c.email ? '' : 'off'}">${icon('mail')}E-Mail</a>
+      <button onclick="openAppt(null, '${c.id}')">${icon('cal')}Termin</button>
     </div>
     <div class="stats">
       <div class="stat"><div class="v">${visits.length}</div><div class="l">Besuche</div></div>
@@ -516,6 +654,7 @@ function deleteCustomer() {
   const c = db.customers.find(c => c.id === editingCustomerId);
   if (!confirm(`${fullName(c)} wirklich löschen?\nAlle Besuche werden ebenfalls gelöscht.`)) return;
   db.customers = db.customers.filter(x => x.id !== c.id);
+  for (const a of db.appointments) if (a.customerId === c.id) { a.customerId = null; a.name = fullName(c); }
   $('customerDlg').close();
   selectedId = null; save(); goBack(); renderList(); renderDetail();
   toast('Gelöscht');
@@ -549,7 +688,7 @@ function saveVisit() {
   };
   if (editingVisitId) Object.assign(c.visits.find(v => v.id === editingVisitId), data);
   else c.visits.push({ id: uid(), ...data });
-  save(); renderList(); renderDetail();
+  save(); renderList(); renderDetail(); renderCal();
   toast(editingVisitId ? 'Gespeichert' : 'Besuch eingetragen');
 }
 function deleteVisit(id) {
@@ -589,7 +728,8 @@ function importBackup(e) {
       const data = JSON.parse(r.result);
       if (!Array.isArray(data.customers)) throw new Error('Ungültige Datei');
       if (!confirm(`Backup mit ${data.customers.length} Kunden laden?\nDie aktuellen Daten auf diesem Gerät werden ersetzt.`)) return;
-      db = data; selectedId = null; save(); goBack(); renderList(); renderDetail();
+      data.appointments ||= [];
+      db = data; selectedId = null; save(); goBack(); renderList(); renderDetail(); renderCal();
       $('menuDlg').close();
       toast(`${data.customers.length} Kunden geladen`);
     } catch (err) { alert('Backup konnte nicht geladen werden: ' + err.message); }
@@ -606,6 +746,171 @@ function exportCSV() {
     for (const v of c.visits) rows.push([...base, v.date, v.style, v.color, v.staff, v.price, v.note]);
   }
   shareOrDownload(`salon-kunden-${today()}.csv`, '﻿' + rows.map(r => r.map(q).join(';')).join('\n'), 'text/csv');
+}
+
+// ---------- Kalender ----------
+let calMonth = new Date(); calMonth.setDate(1);
+let calSel = today();
+let editingApptId = null;
+let apptCustomerId = null;
+let apptDuration = 60;
+const DURATIONS = [30, 45, 60, 90, 120, 180];
+
+const apptName = a => { const c = db.customers.find(c => c.id === a.customerId); return c ? fullName(c) : a.name; };
+const apptWhen = a => toDate(a.date).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric' }) + ' · ' + a.time;
+const endTime = a => { const [h, m] = a.time.split(':').map(Number); const t = h * 60 + m + (a.duration || 60); return String(Math.floor(t / 60) % 24).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+
+function showTab(t) {
+  document.body.dataset.tab = t;
+  $('tab-kunden').classList.toggle('on', t !== 'cal');
+  $('tab-cal').classList.toggle('on', t === 'cal');
+  try { localStorage.setItem(KEY + '-tab', t); } catch {}
+  if (t === 'cal') renderCal();
+}
+function moveMonth(n) { calMonth.setMonth(calMonth.getMonth() + n); renderCal(); }
+function goToday() { jumpTo(today()); }
+function jumpTo(d) {
+  calSel = d; calMonth = toDate(d); calMonth.setDate(1);
+  showTab('cal');
+  $('calScroll').scrollTop = 0;
+}
+function pickDay(d) { calSel = d; renderCal(); }
+
+function renderCal() {
+  const t = today();
+  const todayCount = db.appointments.filter(a => a.date === t).length;
+  $('calSub').textContent = todayCount ? (todayCount === 1 ? 'Heute 1 Termin' : `Heute ${todayCount} Termine`) : 'Heute keine Termine';
+  $('monthLabel').textContent = calMonth.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+
+  const perDay = {};
+  for (const a of db.appointments) perDay[a.date] = (perDay[a.date] || 0) + 1;
+  const start = new Date(calMonth); start.setDate(1 - ((start.getDay() + 6) % 7));
+  let html = '';
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    if (i === 35 && d.getMonth() !== calMonth.getMonth()) break;
+    const k = iso(d), n = perDay[k] || 0;
+    const cls = [d.getMonth() !== calMonth.getMonth() && 'other', k === t && 'today', k === calSel && 'sel'].filter(Boolean).join(' ');
+    html += `<button class="day ${cls}" onclick="pickDay('${k}')">${d.getDate()}
+      ${n ? `<span class="dots">${'<i></i>'.repeat(Math.min(n, 3))}</span>` : ''}</button>`;
+  }
+  $('days').innerHTML = html;
+
+  const list = db.appointments.filter(a => a.date === calSel).sort((a, b) => a.time.localeCompare(b.time));
+  const head = toDate(calSel).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+  $('dayList').innerHTML = `<div class="dayhead">${calSel === t ? 'Heute' : esc(head)}
+      <small>${calSel === t ? esc(head) + ' · ' : ''}${list.length ? (list.length === 1 ? '1 Termin' : list.length + ' Termine') : 'Keine Termine'}</small></div>
+    ${list.map(a => {
+      const c = db.customers.find(c => c.id === a.customerId);
+      const done = a.status === 'done';
+      return `<div class="appt ${done ? 'done' : ''}">
+        <div class="time"><b>${esc(a.time)}</b><span>bis ${endTime(a)}</span></div>
+        <div class="card">
+          <div class="who">
+            ${c ? avatar(c) : `<div class="newpic">${icon('plus')}</div>`}
+            <div style="min-width:0">
+              <div class="n">${esc(apptName(a))}${c ? '' : '<span class="badge">Neu</span>'}${done ? '<span class="badge ok">Da ✓</span>' : ''}</div>
+              ${a.service ? `<div class="s">${esc(a.service)}</div>` : ''}
+            </div>
+          </div>
+          ${a.note ? `<div class="note pre" style="margin-top:8px;font-size:14.5px">${esc(a.note)}</div>` : ''}
+          <div class="row-actions">
+            ${done
+              ? (c ? `<button class="tool" style="margin-right:auto;color:var(--accent);font-weight:600;font-size:14px" onclick="showCustomer('${c.id}')">Zur Kundin ›</button>` : '<span style="margin-right:auto"></span>')
+              : `<button class="btn primary arrive" onclick="arrive('${a.id}')">${icon('check')}Ist da</button>`}
+            ${c?.phone && !done ? `<a class="tool" href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}" aria-label="Anrufen">${icon('phone')}</a>` : ''}
+            ${!c && a.phone && !done ? `<a class="tool" href="tel:${esc(a.phone.replace(/[^\d+]/g, ''))}" aria-label="Anrufen">${icon('phone')}</a>` : ''}
+            <button class="tool" onclick="openAppt('${a.id}')" aria-label="Bearbeiten">${icon('edit')}</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('') || `<div class="empty" style="padding:30px 20px"><div class="ico" style="width:56px;height:56px;border-radius:18px">${icon('cal')}</div>
+        Ein freier Tag 🌿<br><button class="btn primary" style="margin-top:14px" onclick="openAppt()">${icon('plus')}Termin eintragen</button></div>`}`;
+}
+
+function showCustomer(id) { showTab('kunden'); select(id); }
+
+// Kundin ist zum Termin gekommen: neue Kundin anlegen, dann Besuch eintragen
+function arrive(id) {
+  const a = db.appointments.find(a => a.id === id);
+  if (!a.customerId) {
+    const [first, ...rest] = a.name.trim().split(/\s+/);
+    const c = { id: uid(), first, last: rest.join(' '), phone: a.phone || '', email: '', birthday: '', notes: '', visits: [], created: a.date };
+    db.customers.push(c);
+    a.customerId = c.id;
+    toast(`${fullName(c)} ist jetzt in deiner Kundenliste`);
+  }
+  a.status = 'done';
+  save(); renderList(); renderCal();
+  selectedId = a.customerId; renderDetail();
+  openVisit();
+  $('v_date').value = a.date;
+  $('v_style').value = a.service || '';
+}
+
+function setDuration(m) {
+  apptDuration = m;
+  $('a_dur').innerHTML = DURATIONS.map(d => `<button type="button" class="${d === m ? 'on' : ''}" onclick="setDuration(${d})">${d < 60 ? d + ' Min' : (d / 60).toString().replace('.', ',') + ' Std'}</button>`).join('');
+}
+function pickCustomer(id, clear) {
+  apptCustomerId = id;
+  const c = db.customers.find(c => c.id === id);
+  $('apptPicked').innerHTML = c ? `<div class="picked">${avatar(c)}<div class="n">${esc(fullName(c))}</div>
+    <button type="button" class="tool" onclick="pickCustomer(null, true)" aria-label="Andere Kundin">✕</button></div>` : '';
+  $('apptSearch').style.display = c ? 'none' : '';
+  if (clear) $('a_name').value = '';
+  renderMatches();
+}
+function renderMatches() {
+  const q = $('a_name').value.toLowerCase().trim();
+  const hits = q ? db.customers.filter(c => fullName(c).toLowerCase().includes(q) || (c.phone || '').replace(/\s/g, '').includes(q.replace(/\s/g, ''))).slice(0, 5) : [];
+  $('apptMatches').innerHTML = hits.map(c => `<button type="button" onclick="pickCustomer('${c.id}')">${avatar(c)}<span><b>${esc(fullName(c))}</b>
+    <div class="sub">${esc(c.phone || '')}</div></span></button>`).join('');
+  const isNew = !apptCustomerId && q && !hits.some(c => fullName(c).toLowerCase() === q);
+  $('apptNewHint').style.display = isNew ? '' : 'none';
+  $('a_phoneField').style.display = isNew ? '' : 'none';
+}
+function openAppt(id, customerId) {
+  editingApptId = id || null;
+  const a = db.appointments.find(a => a.id === id) || {};
+  $('apptTitle').textContent = id ? 'Termin bearbeiten' : 'Neuer Termin';
+  $('a_name').value = a.customerId ? '' : (a.name || '');
+  $('a_phone').value = a.phone || '';
+  $('a_date').value = a.date || calSel || today();
+  $('a_time').value = a.time || '10:00';
+  $('a_service').value = a.service || '';
+  $('a_note').value = a.note || '';
+  setDuration(a.duration || 60);
+  pickCustomer(a.customerId || customerId || null);
+  // Häufige Behandlungen als Schnellauswahl
+  const counts = {};
+  for (const x of [...db.customers.flatMap(c => c.visits).map(v => v.style), ...db.appointments.map(a => a.service)]) if (x) counts[x] = (counts[x] || 0) + 1;
+  const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 8).map(e => e[0]);
+  $('serviceSuggest').innerHTML = top.map(s => `<button type="button">${esc(s)}</button>`).join('');
+  $('serviceSuggest').querySelectorAll('button').forEach((b, i) => b.onclick = () => { $('a_service').value = top[i]; });
+  $('deleteApptBtn').style.display = id ? 'flex' : 'none';
+  $('apptDlg').showModal();
+}
+function saveAppt() {
+  const name = $('a_name').value.trim();
+  if (!apptCustomerId && !name) { alert('Bitte eine Kundin auswählen oder einen Namen eingeben.'); setTimeout(() => $('apptDlg').showModal()); return; }
+  const data = {
+    customerId: apptCustomerId, name: apptCustomerId ? '' : name, phone: apptCustomerId ? '' : $('a_phone').value.trim(),
+    date: $('a_date').value, time: $('a_time').value, duration: apptDuration,
+    service: $('a_service').value.trim(), note: $('a_note').value.trim(),
+  };
+  if (editingApptId) Object.assign(db.appointments.find(a => a.id === editingApptId), data);
+  else db.appointments.push({ id: uid(), status: 'open', ...data });
+  calSel = data.date; calMonth = toDate(data.date); calMonth.setDate(1);
+  save(); renderCal(); renderDetail();
+  toast(editingApptId ? 'Termin gespeichert' : 'Termin eingetragen');
+}
+function deleteAppt() {
+  if (!confirm('Diesen Termin löschen?')) return;
+  db.appointments = db.appointments.filter(a => a.id !== editingApptId);
+  $('apptDlg').close();
+  save(); renderCal(); renderDetail();
+  toast('Termin gelöscht');
 }
 
 function updateBackupInfo() {
@@ -632,6 +937,9 @@ if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
 const hr = new Date().getHours();
 $('hello').textContent = hr < 11 ? 'Guten Morgen ☀️' : hr < 17 ? 'Schönen Tag dir 🌿' : 'Guten Abend 🌙';
 renderList(); renderDetail();
+let startTab = 'kunden';
+try { startTab = localStorage.getItem(KEY + '-tab') || 'kunden'; } catch {}
+showTab(startTab);
 </script>
 </body>
 </html>
