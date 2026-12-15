@@ -1,5 +1,5 @@
 // Offline-Cache: Seite zuerst aus dem Netz laden (immer aktuell), ohne Internet aus dem Cache
-const VERSION = 'salon-v11';
+const VERSION = 'salon-v12';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'logo.png'];
 
 self.addEventListener('install', e => {

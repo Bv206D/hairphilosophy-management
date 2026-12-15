@@ -189,6 +189,47 @@
            transition: all .25s; pointer-events: none; z-index: 100; display: flex; gap: 8px; align-items: center; }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+  /* Kundenkarte: Reiter */
+  .dtabs { display: flex; gap: 4px; margin: 18px 16px 0; padding: 4px; border-radius: 16px; background: var(--surface-2); }
+  .dtabs button { flex: 1; padding: 10px 6px; border-radius: 12px; font-weight: 600; font-size: 14.5px; color: var(--muted); }
+  .dtabs button.on { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+
+  /* Behandlungs-Karteikarte */
+  .cats { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 10px; margin: 0 -2px; scrollbar-width: none; touch-action: pan-x; }
+  .cats::-webkit-scrollbar { display: none; }
+  .cats button { flex: none; padding: 8px 14px; border-radius: 99px; background: var(--surface); box-shadow: var(--shadow); font-size: 14px; font-weight: 600; color: var(--muted); }
+  .cats button.on { background: var(--accent); color: #fff; }
+  .cats button.has:not(.on)::after { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-left: 6px; vertical-align: 2px; }
+  .sheetnote { background: var(--surface); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; }
+  .sheetnote textarea { display: block; width: 100%; min-height: 58vh; border: none; outline: none; resize: vertical; padding: 18px 18px 24px;
+    font: inherit; font-size: 17px; line-height: 1.6; color: var(--text); background: var(--surface); }
+  .notebar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .notebar .btn { padding: 9px 14px; font-size: 14px; }
+  .notebar .status { margin-left: auto; font-size: 13px; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; }
+  .notebar .status svg.i { width: 14px; height: 14px; color: #6f8450; }
+
+  /* Selbst-Anmeldung für Neukunden */
+  #kiosk { position: fixed; inset: 0; z-index: 200; display: none; overflow-y: auto; overflow-x: hidden; touch-action: pan-y;
+           background: radial-gradient(100% 50% at 50% 0%, var(--accent-soft), transparent 70%), var(--bg); }
+  body.kiosk #kiosk { display: block; }
+  body.kiosk .tabbar { display: none; }
+  .kin { max-width: 640px; margin: 0 auto; padding: calc(30px + var(--top)) 22px calc(50px + var(--bottom)); }
+  .kin .logo { width: 96px; height: 96px; border-radius: 50%; display: block; margin: 0 auto 14px; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+  .kin h2 { font-family: var(--serif); font-weight: 600; font-size: 32px; text-align: center; margin: 0; }
+  .kin .lead { text-align: center; color: var(--muted); margin: 8px 0 26px; line-height: 1.5; }
+  .kin .group-t { font-family: var(--serif); font-size: 20px; font-weight: 600; margin: 26px 4px 12px; }
+  .kin .field input, .kin .field textarea { font-size: 18px; padding: 14px 16px; background: var(--surface); box-shadow: var(--shadow); }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opts button { padding: 11px 16px; border-radius: 99px; background: var(--surface); box-shadow: var(--shadow); font-weight: 600; font-size: 15px; }
+  .opts button.on { background: var(--accent); color: #fff; }
+  .consent { display: flex; gap: 12px; align-items: flex-start; margin: 24px 2px 20px; font-size: 15px; line-height: 1.5; }
+  .consent input { width: 26px; height: 26px; flex: none; accent-color: var(--accent); margin: 0; }
+  .kexit { position: absolute; top: calc(14px + var(--top)); right: 16px; font-size: 13px; color: var(--muted); padding: 8px; }
+  .kthanks { text-align: center; padding-top: 18vh; }
+  .kthanks .ico { width: 90px; height: 90px; border-radius: 50%; margin: 0 auto 20px; display: grid; place-items: center; color: #fff;
+                  background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+  .kthanks .ico svg.i { width: 44px; height: 44px; }
+
   /* Tab-Leiste */
   .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; justify-content: center; gap: 8px;
             padding: 8px 16px calc(8px + var(--bottom)); background: var(--glass); border-top: 1px solid var(--line);
@@ -301,6 +342,8 @@
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></symbol>
   <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
 </svg>
 
@@ -310,7 +353,10 @@
       <div class="topbar">
         <div class="row1">
           <div class="brand"><img src="logo.png" alt="hairphilosophy"></div>
-          <button class="icon-btn" onclick="openMenu()" aria-label="Einstellungen"><svg class="i"><use href="#i-gear"/></svg></button>
+          <span style="display:flex;gap:8px">
+            <button class="icon-btn" onclick="startKiosk()" aria-label="Neukunden-Formular"><svg class="i"><use href="#i-clip"/></svg></button>
+            <button class="icon-btn" onclick="openMenu()" aria-label="Einstellungen"><svg class="i"><use href="#i-gear"/></svg></button>
+          </span>
         </div>
         <div class="hello" id="hello"></div>
         <h1>hairphilosophy</h1>
@@ -382,6 +428,12 @@
           <span><div class="mt">Als Excel-Tabelle exportieren</div><div class="ms">CSV-Datei mit allen Kunden und Besuchen</div></span></button>
       </div>
       <div class="menu-list">
+        <button onclick="startKiosk(); menuDlg.close()"><span class="mi" style="background:#c9a36a"><svg class="i"><use href="#i-clip"/></svg></span>
+          <span><div class="mt">Neukunden-Formular öffnen</div><div class="ms">Neue Kundinnen tragen sich selbst ein</div></span></button>
+        <button onclick="changePin()"><span class="mi" style="background:#7d6a5d"><svg class="i"><use href="#i-gear"/></svg></span>
+          <span><div class="mt">PIN für das Formular ändern</div><div class="ms">Schützt deine Daten, wenn die Kundin das Gerät hat</div></span></button>
+      </div>
+      <div class="menu-list">
         <button onclick="restoreAuto()"><span class="mi" style="background:#9a7b8f"><svg class="i"><use href="#i-back"/></svg></span>
           <span><div class="mt">Automatische Sicherung zurückholen</div><div class="ms" id="autoInfo"></div></span></button>
       </div>
@@ -404,6 +456,8 @@
       </div>
       <div class="field"><label>Telefon</label><input id="c_phone" type="tel" autocomplete="off"></div>
       <div class="field"><label>E-Mail</label><input id="c_email" type="email" autocapitalize="off" autocomplete="off"></div>
+      <div class="field"><label>Straße &amp; Hausnummer</label><input id="c_street" autocomplete="off"></div>
+      <div class="field"><label>PLZ &amp; Ort</label><input id="c_city" autocomplete="off"></div>
       <div class="field"><label>Geburtstag</label><input id="c_birthday" type="date"></div>
       <div class="field"><label>Notizen</label><textarea id="c_notes" placeholder="Haartyp, Allergien, Vorlieben …"></textarea></div>
       <button type="button" class="btn block" id="deleteCustomerBtn" style="color:var(--danger);display:none" onclick="deleteCustomer()">
@@ -466,6 +520,39 @@
   </form>
 </dialog>
 
+<div id="kiosk">
+  <button class="kexit" onclick="endKiosk()">Beenden</button>
+  <div class="kin" id="kform">
+    <img class="logo" src="logo.png" alt="hairphilosophy">
+    <h2>Herzlich willkommen!</h2>
+    <p class="lead">Schön, dass du da bist. Damit wir dich gut beraten können,<br>füll bitte kurz diese Karte aus.</p>
+    <div class="group-t">Über dich</div>
+    <div class="two">
+      <div class="field"><label>Vorname *</label><input id="k_first" autocapitalize="words" autocomplete="off"></div>
+      <div class="field"><label>Nachname *</label><input id="k_last" autocapitalize="words" autocomplete="off"></div>
+    </div>
+    <div class="field"><label>Telefon *</label><input id="k_phone" type="tel" autocomplete="off"></div>
+    <div class="field"><label>E-Mail</label><input id="k_email" type="email" autocapitalize="off" autocomplete="off"></div>
+    <div class="field"><label>Geburtstag</label><input id="k_birthday" type="date"></div>
+    <div class="field"><label>Straße &amp; Hausnummer</label><input id="k_street" autocomplete="off"></div>
+    <div class="field"><label>PLZ &amp; Ort</label><input id="k_city" autocomplete="off"></div>
+    <div class="group-t">Über dein Haar</div>
+    <div class="field"><label>Wie ist dein Haar?</label><div class="opts" data-k="hair"><button type="button">fein</button><button type="button">normal</button><button type="button">kräftig</button><button type="button">lockig</button></div></div>
+    <div class="field"><label>In den letzten 12 Monaten gefärbt oder aufgehellt?</label><div class="opts" data-k="colored"><button type="button">ja</button><button type="button">nein</button></div></div>
+    <div class="field"><label>Allergien oder empfindliche Kopfhaut?</label><input id="k_allergy" placeholder="z. B. keine, PPD, Duftstoffe …" autocomplete="off"></div>
+    <div class="field"><label>Was wünschst du dir heute?</label><textarea id="k_wish" style="min-height:80px"></textarea></div>
+    <div class="field"><label>Wie hast du von uns erfahren?</label><div class="opts" data-k="source"><button type="button">Empfehlung</button><button type="button">Instagram</button><button type="button">Google</button><button type="button">vorbeigelaufen</button></div></div>
+    <label class="consent"><input type="checkbox" id="k_consent"><span>Ich bin einverstanden, dass hairphilosophy meine Angaben für Beratung, Behandlung und Terminabsprachen speichert. Ich kann das jederzeit widerrufen. *</span></label>
+    <button class="btn primary block" onclick="submitKiosk()">Absenden</button>
+  </div>
+  <div class="kin kthanks" id="kthanks" style="display:none">
+    <div class="ico"><svg class="i"><use href="#i-check"/></svg></div>
+    <h2 id="kthanksName">Danke!</h2>
+    <p class="lead">Deine Karte ist gespeichert.<br>Bitte gib das Gerät zurück – wir sind gleich für dich da.</p>
+    <button class="btn" onclick="resetKiosk()">Nächste Kundin</button>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -475,6 +562,9 @@ db.appointments ||= [];
 let selectedId = null;
 let editingCustomerId = null;
 let editingVisitId = null;
+let detailTab = 'behandlung';
+let noteCat = 'Coloration';
+const CATS = ['Coloration', 'Schnitt', 'Strähnen', 'Dauerwelle', 'Pflege', 'Sonstiges'];
 
 function load() {
   try { return JSON.parse(localStorage.getItem(KEY)) || { customers: [] }; }
@@ -551,6 +641,7 @@ function renderList() {
 }
 
 function select(id) {
+  flushNote();
   selectedId = id;
   $('app').classList.add('show-detail');
   renderList(); renderDetail();
@@ -559,6 +650,7 @@ function select(id) {
 function goBack() { $('app').classList.remove('show-detail'); }
 
 function renderDetail() {
+  flushNote();
   const c = db.customers.find(c => c.id === selectedId);
   $('editBtn').style.visibility = c ? 'visible' : 'hidden';
   if (!c) {
@@ -593,14 +685,37 @@ function renderDetail() {
       <div class="stat"><div class="v">${total ? fmtMoney(total).replace(/,00\s?€/, ' €') : '–'}</div><div class="l">Umsatz</div></div>
     </div>
 
-    ${(c.phone || c.email || c.birthday || c.notes) ? `
+    <div class="dtabs">
+      <button class="${detailTab === 'behandlung' ? 'on' : ''}" onclick="setDetailTab('behandlung')">Behandlung</button>
+      <button class="${detailTab === 'besuche' ? 'on' : ''}" onclick="setDetailTab('besuche')">Besuche</button>
+      <button class="${detailTab === 'kunde' ? 'on' : ''}" onclick="setDetailTab('kunde')">Kunde</button>
+    </div>
+
+    ${detailTab === 'behandlung' ? `
+    <div class="section" style="margin-top:14px">
+      <div class="cats">${CATS.map(k => `<button class="${k === noteCat ? 'on' : ''} ${(c.treatments || {})[k] ? 'has' : ''}" onclick="setNoteCat('${k}')">${k}</button>`).join('')}</div>
+      <div class="sheetnote">
+        <textarea id="noteArea" data-cid="${c.id}" data-cat="${noteCat}" placeholder="Rezepturen, Einwirkzeiten, Hinweise fürs nächste Mal …" oninput="noteInput()">${esc((c.treatments || {})[noteCat] || '')}</textarea>
+        <div class="notebar">
+          <button class="btn" onclick="insertDate()">${icon('cal')}Neuer Eintrag</button>
+          <button class="btn" onclick="copyLast()">${icon('copy')}Letzten kopieren</button>
+          <span class="status" id="noteStatus"></span>
+        </div>
+      </div>
+    </div>` : ''}
+
+    ${detailTab === 'kunde' ? `
     <div class="section"><div class="card">
+      ${(c.street || c.city) ? `<div class="info-row">${icon('user')}<div><div class="k">Adresse</div>${esc(c.street || '')}${c.street && c.city ? '<br>' : ''}${esc(c.city || '')}</div></div>` : ''}
       ${c.phone ? `<div class="info-row">${icon('phone')}<div><div class="k">Telefon</div>${esc(c.phone)}</div></div>` : ''}
       ${c.email ? `<div class="info-row">${icon('mail')}<div><div class="k">E-Mail</div>${esc(c.email)}</div></div>` : ''}
       ${c.birthday ? `<div class="info-row">${icon('cake')}<div><div class="k">Geburtstag</div>${toDate(c.birthday).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' })}</div></div>` : ''}
       ${c.notes ? `<div class="info-row">${icon('note')}<div><div class="k">Notizen</div><div class="pre">${esc(c.notes)}</div></div></div>` : ''}
+      ${c.consent ? `<div class="info-row">${icon('check')}<div><div class="k">Einwilligung Datenspeicherung</div>am ${fmtDate(c.consent)}</div></div>` : ''}
+      <button class="btn block" style="margin-top:10px" onclick="openCustomer('${c.id}')">${icon('edit')}Daten bearbeiten</button>
     </div></div>` : ''}
 
+    ${detailTab === 'besuche' ? `
     <div class="section">
       <div class="section-head"><h3>Besuche</h3>
         <button class="icon-btn accent" onclick="openVisit()" aria-label="Besuch eintragen">${icon('plus')}</button></div>
@@ -624,8 +739,50 @@ function renderDetail() {
       }).join('')}</div>`
       : `<div class="card empty" style="padding:30px 20px"><div class="ico" style="width:56px;height:56px;border-radius:18px">${icon('cal')}</div>
           Noch keine Besuche.<br><button class="btn primary" style="margin-top:14px" onclick="openVisit()">${icon('plus')}Ersten Besuch eintragen</button></div>`}
-    </div>
+    </div>` : ''}
   </div>`;
+}
+
+function setDetailTab(t) { detailTab = t; renderDetail(); }
+function setNoteCat(k) { flushNote(); noteCat = k; renderDetail(); }
+
+// Karteikarte speichert beim Tippen automatisch
+let noteTimer = null;
+function noteInput() {
+  $('noteStatus').textContent = 'speichert …';
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(flushNote, 500);
+}
+function flushNote() {
+  clearTimeout(noteTimer);
+  const ta = $('noteArea');
+  if (!ta) return;
+  const c = db.customers.find(c => c.id === ta.dataset.cid), cat = ta.dataset.cat;
+  if (!c) return;
+  c.treatments ||= {};
+  if ((c.treatments[cat] || '') === ta.value) return;
+  c.treatments[cat] = ta.value;
+  save();
+  const st = $('noteStatus');
+  if (st) st.innerHTML = icon('check') + 'gespeichert';
+}
+function appendToNote(text) {
+  const ta = $('noteArea');
+  ta.value = ta.value.replace(/\s+$/, '') + (ta.value.trim() ? '\n\n' : '') + text;
+  ta.focus();
+  ta.setSelectionRange(ta.value.length, ta.value.length);
+  ta.scrollTop = ta.scrollHeight;
+  noteInput();
+}
+function insertDate() { appendToNote(fmtDate(today()) + '\n'); }
+// Letzten Eintrag (ab der letzten Datumszeile) mit heutigem Datum wiederholen
+function copyLast() {
+  const lines = $('noteArea').value.replace(/\s+$/, '').split('\n');
+  let start = -1;
+  lines.forEach((l, i) => { if (/^\s*\d{1,2}\.\s?\d{1,2}\.+\s?\d{2,4}/.test(l)) start = i; });
+  const block = (start >= 0 ? lines.slice(start + 1) : lines).join('\n').trim();
+  if (!block) { alert('Es gibt noch keinen Eintrag zum Kopieren.'); return; }
+  appendToNote(fmtDate(today()) + '\n' + block);
 }
 
 function openCustomer(id) {
@@ -635,6 +792,7 @@ function openCustomer(id) {
   $('c_first').value = c.first || ''; $('c_last').value = c.last || '';
   $('c_phone').value = c.phone || ''; $('c_email').value = c.email || '';
   $('c_birthday').value = c.birthday || ''; $('c_notes').value = c.notes || '';
+  $('c_street').value = c.street || ''; $('c_city').value = c.city || '';
   $('deleteCustomerBtn').style.display = id ? 'flex' : 'none';
   $('customerDlg').showModal();
 }
@@ -643,6 +801,7 @@ function saveCustomer() {
     first: $('c_first').value.trim(), last: $('c_last').value.trim(),
     phone: $('c_phone').value.trim(), email: $('c_email').value.trim(),
     birthday: $('c_birthday').value, notes: $('c_notes').value.trim(),
+    street: $('c_street').value.trim(), city: $('c_city').value.trim(),
   };
   if (editingCustomerId) {
     Object.assign(db.customers.find(c => c.id === editingCustomerId), data);
@@ -745,9 +904,10 @@ function importBackup(e) {
 }
 function exportCSV() {
   const q = s => `"${String(s ?? '').replace(/"/g, '""')}"`;
-  const rows = [['Vorname','Nachname','Telefon','E-Mail','Geburtstag','Kundennotiz','Datum','Frisur/Behandlung','Farbe/Rezeptur','Mitarbeiter','Preis','Besuchsnotiz']];
+  const rows = [['Vorname','Nachname','Telefon','E-Mail','Geburtstag','Straße','PLZ/Ort','Kundennotiz','Karteikarte','Datum','Frisur/Behandlung','Farbe/Rezeptur','Mitarbeiter','Preis','Besuchsnotiz']];
   for (const c of db.customers) {
-    const base = [c.first, c.last, c.phone, c.email, c.birthday, c.notes];
+    const card = Object.entries(c.treatments || {}).filter(e => e[1]).map(([k, v]) => `${k}:\n${v}`).join('\n\n');
+    const base = [c.first, c.last, c.phone, c.email, c.birthday, c.street, c.city, c.notes, card];
     if (!c.visits.length) rows.push([...base, '', '', '', '', '', '']);
     for (const v of c.visits) rows.push([...base, v.date, v.style, v.color, v.staff, v.price, v.note]);
   }
@@ -940,6 +1100,65 @@ function restoreAuto() {
   toast('Sicherung zurückgeholt');
 }
 
+// ---------- Selbst-Anmeldung für Neukunden ----------
+document.querySelectorAll('#kiosk .opts').forEach(g => g.addEventListener('click', e => {
+  if (e.target.tagName !== 'BUTTON') return;
+  const was = e.target.classList.contains('on');
+  g.querySelectorAll('button').forEach(b => b.classList.remove('on'));
+  if (!was) e.target.classList.add('on');
+}));
+const kOpt = k => document.querySelector(`#kiosk .opts[data-k=${k}] .on`)?.textContent || '';
+
+function startKiosk() {
+  let pin = localStorage.getItem(KEY + '-pin');
+  if (pin === null) {
+    const p = prompt('Lege eine PIN fest (z. B. 4 Ziffern).\nNur mit dieser PIN kommt man vom Formular zurück in die App – so sieht die Kundin keine anderen Daten.\n\nLeer lassen = ohne PIN.');
+    if (p === null) return;
+    localStorage.setItem(KEY + '-pin', p.trim());
+  }
+  resetKiosk();
+  document.body.classList.add('kiosk');
+}
+function endKiosk() {
+  const pin = localStorage.getItem(KEY + '-pin');
+  if (pin) {
+    const p = prompt('PIN eingeben:');
+    if (p === null) return;
+    if (p.trim() !== pin) { alert('Falsche PIN.'); return; }
+  }
+  document.body.classList.remove('kiosk');
+}
+function resetKiosk() {
+  ['k_first', 'k_last', 'k_phone', 'k_email', 'k_birthday', 'k_street', 'k_city', 'k_allergy', 'k_wish'].forEach(id => $(id).value = '');
+  $('k_consent').checked = false;
+  document.querySelectorAll('#kiosk .opts .on').forEach(b => b.classList.remove('on'));
+  $('kform').style.display = ''; $('kthanks').style.display = 'none';
+  $('kiosk').scrollTop = 0;
+}
+function submitKiosk() {
+  const v = id => $(id).value.trim();
+  if (!v('k_first') || !v('k_last') || !v('k_phone')) { alert('Bitte Vorname, Nachname und Telefon ausfüllen.'); return; }
+  if (!$('k_consent').checked) { alert('Bitte bestätige noch die Einwilligung unten.'); return; }
+  const info = [
+    kOpt('hair') && `Haar: ${kOpt('hair')}`,
+    kOpt('colored') && `Gefärbt/aufgehellt (12 Monate): ${kOpt('colored')}`,
+    v('k_allergy') && `Allergien: ${v('k_allergy')}`,
+    v('k_wish') && `Wunsch beim ersten Besuch: ${v('k_wish')}`,
+    kOpt('source') && `Aufmerksam durch: ${kOpt('source')}`,
+  ].filter(Boolean).join('\n');
+  const c = { id: uid(), first: v('k_first'), last: v('k_last'), phone: v('k_phone'), email: v('k_email'), birthday: $('k_birthday').value,
+              street: v('k_street'), city: v('k_city'), notes: info, visits: [], treatments: {}, created: today(), consent: today(), selfRegistered: true };
+  db.customers.push(c);
+  // Offenen „Neu“-Termin von heute mit gleichem Namen verknüpfen
+  const name = fullName(c).toLowerCase();
+  const a = db.appointments.find(a => !a.customerId && a.date === today() && (a.name || '').trim().toLowerCase() === name);
+  if (a) a.customerId = c.id;
+  save(); renderList(); renderCal();
+  $('kthanksName').textContent = `Danke, ${c.first}!`;
+  $('kform').style.display = 'none'; $('kthanks').style.display = '';
+  $('kiosk').scrollTop = 0;
+}
+
 function updateBackupInfo() {
   const last = localStorage.getItem(KEY + '-lastbackup');
   $('backupInfo').textContent = last ? `Letztes Backup: ${fmtDate(last)} (${ago(last)})` : 'Noch kein Backup gemacht.';
@@ -948,6 +1167,14 @@ function updateBackupInfo() {
   $('autoInfo').textContent = snap
     ? `Stand: ${new Date(snap.at).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' })} – wird täglich automatisch erneuert`
     : 'Wird täglich automatisch erstellt';
+}
+function changePin() {
+  const old = localStorage.getItem(KEY + '-pin');
+  if (old && prompt('Aktuelle PIN:') !== old) { alert('Falsche PIN.'); return; }
+  const p = prompt('Neue PIN (leer lassen = ohne PIN):');
+  if (p === null) return;
+  localStorage.setItem(KEY + '-pin', p.trim());
+  toast('PIN gespeichert');
 }
 function openMenu() { updateBackupInfo(); $('menuDlg').showModal(); }
 
@@ -969,7 +1196,7 @@ if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
 const hr = new Date().getHours();
 $('hello').textContent = hr < 11 ? 'Guten Morgen ☀️' : hr < 17 ? 'Schönen Tag dir 🌿' : 'Guten Abend 🌙';
 autoSnapshot();
-document.addEventListener('visibilitychange', () => { if (!document.hidden) autoSnapshot(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) flushNote(); else autoSnapshot(); });
 renderList(); renderDetail();
 let startTab = 'kunden';
 try { startTab = localStorage.getItem(KEY + '-tab') || 'kunden'; } catch {}
